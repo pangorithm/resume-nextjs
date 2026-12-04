@@ -368,6 +368,8 @@ const project: IProject.Payload = {
         },
       ],
     },
+    // 실제로 다시 서비스하면 복구
+    /*
     {
       title: 'Minecraft-BDS',
       startedAt: '2025-05',
@@ -381,6 +383,7 @@ const project: IProject.Payload = {
         },
       ],
     },
+    */
     {
       title: '홈 AI 서버 구축',
       startedAt: '2025-03',
