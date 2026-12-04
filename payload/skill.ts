@@ -23,7 +23,6 @@ const skill: ISkill.Payload = {
         { title: 'MariaDB / ProxySQL', level: 2 },
         { title: 'PostgreSQL', level: 2 },
         { title: 'Redis', level: 2 },
-        { title: 'OpenTelemetry', level: 2 },
       ],
     },
     {
