@@ -368,8 +368,6 @@ const project: IProject.Payload = {
         },
       ],
     },
-    // 실제로 다시 서비스하면 복구
-    /*
     {
       title: 'Minecraft-BDS',
       startedAt: '2025-05',
@@ -379,11 +377,10 @@ const project: IProject.Payload = {
       descriptions: [
         {
           content:
-            'JavaScript로 전용 서버에 명령을 보내고 Rust와 gRPC로 게임 이벤트를 처리. 게임 업데이트 주기에 맞추기 어려워 운영을 중단',
+            'JavaScript로 전용 서버에 명령을 보내고 Rust와 gRPC로 게임 이벤트를 처리. 현재 운영 중단',
         },
       ],
     },
-    */
     {
       title: '홈 AI 서버 구축과 개인 AI 에이전트 운영',
       startedAt: '2025-03',
