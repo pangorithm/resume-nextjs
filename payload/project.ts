@@ -406,7 +406,11 @@ const project: IProject.Payload = {
           descriptions: [
             {
               content:
-                'OpenClaw를 rootless Podman으로 배포해 Telegram·Slack에서 개인 AI 에이전트를 사용. 메인 모델은 클라우드 GPT, 실패 시 로컬 Qwen으로 넘어가고 메모리 임베딩은 llama.cpp로 로컬 처리',
+                'NAS의 Obsidian 볼트와 연동해 AI 리서치 결과를 정리·기록하는 개인 지식 보관소로 사용하고, Quartz로 웹 문서로 게시',
+            },
+            {
+              content:
+                'OpenClaw를 rootless Podman으로 배포해 Telegram·Slack에서 사용. 메인 모델은 클라우드 GPT, 실패 시 로컬 Qwen으로 넘어가고 메모리 임베딩은 llama.cpp로 로컬 처리',
             },
             {
               content:
