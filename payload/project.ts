@@ -385,14 +385,44 @@ const project: IProject.Payload = {
     },
     */
     {
-      title: '홈 AI 서버 구축',
+      title: '홈 AI 서버 구축과 개인 AI 에이전트 운영',
       startedAt: '2025-03',
-      endedAt: '2025-03',
       category: '개인',
       where: 'pangorithm',
       descriptions: [
         {
-          content: 'Ollama에서 DeepSeek 모델을 실행하고 Open WebUI를 연결해 로컬 대화 환경을 구축',
+          content: '로컬 LLM 서빙',
+          weight: 'MEDIUM',
+          descriptions: [
+            {
+              content:
+                'Ollama로 시작해 지금은 Windows WSL 호스트에서 llama.cpp와 Strata로 Qwen 모델을 서빙하고, Open WebUI로 대화 환경을 제공',
+            },
+          ],
+        },
+        {
+          content: 'OpenClaw 에이전트 게이트웨이 (2026-03 ~)',
+          weight: 'MEDIUM',
+          descriptions: [
+            {
+              content:
+                'OpenClaw를 rootless Podman으로 배포해 Telegram·Slack에서 개인 AI 에이전트를 사용. 메인 모델은 클라우드 GPT, 실패 시 로컬 Qwen으로 넘어가고 메모리 임베딩은 llama.cpp로 로컬 처리',
+            },
+            {
+              content:
+                '조사용 서브에이전트 분리(동시 4개·깊이 2), SearXNG 웹 검색, 사용량 한도에 따른 작업 연기 지침, 30초 주기 건강검사 타이머를 구성',
+            },
+          ],
+        },
+        {
+          content: 'AI 활용',
+          weight: 'MEDIUM',
+          descriptions: [
+            {
+              content:
+                '구성 방향과 모델 선택은 직접 정하고, 설정 작성·버전 업그레이드·운영 문서화는 AI 에이전트가 맡음 (AI 스택 커밋 30건 중 15건 AI 공동 작성)',
+            },
+          ],
         },
       ],
     },
