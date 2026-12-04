@@ -29,7 +29,8 @@ const skill: ISkill.Payload = {
       items: [
         { title: 'JavaScript / Node.js', level: 3 },
         { title: 'LLM 에이전트 / MCP', level: 3 },
-        { title: 'TypeScript / Java', level: 1 },
+        { title: 'TypeScript', level: 1 },
+        { title: 'Java', level: 1 },
         { title: 'Rust', level: 1 },
         { title: 'Go / Python / Shell (AI와 개발·코드 검토)', level: 1 },
       ],
