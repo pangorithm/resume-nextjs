@@ -28,11 +28,9 @@ const skill: ISkill.Payload = {
       category: '개발과 AI 운영',
       items: [
         { title: 'JavaScript / Node.js', level: 3 },
-        { title: 'Shell', level: 3 },
         { title: 'LLM 에이전트 / MCP', level: 3 },
-        { title: 'Go', level: 2 },
-        { title: 'Python', level: 2 },
         { title: 'TypeScript / Java', level: 1 },
+        { title: 'Rust / Go / Python / Shell (AI와 개발·코드 검토)', level: 1 },
       ],
     },
   ],
