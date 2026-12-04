@@ -11,15 +11,16 @@ export declare namespace IProject {
    */
   export interface Payload extends ICommon.Payload {
     /** ### 프로젝트 리스트 */
-    list: Item[];
+    readonly list: readonly Item[];
   }
 
   export interface Item {
     /** ### 프로젝트 제목 */
-    title: string;
+    readonly title: string;
 
-    /** ### 어디서 수행했는지 (or subtitle) */
-    where: string;
+    readonly category: '업무' | '개인' | '교육';
+
+    readonly where: string;
 
     /**
      * ### 프로젝트 시작일
@@ -27,27 +28,27 @@ export declare namespace IProject {
      * @format YYYY-MM
      * @example "2018-02"
      */
-    startedAt: string;
+    readonly startedAt: string;
 
     /**
      * ### 프로젝트 종료일
      *
      * @format YYYY-MM
      * @example "2021-02"
-     * @description `undefined` 일 경우 나타나지 않는다.
+     * @description 진행 중이면 생략한다. 시작 월과 같으면 한 번만 표시한다.
      */
-    endedAt?: string;
+    readonly endedAt?: string;
 
     /**
      * ### 프로젝트 설명
      */
-    descriptions: IRow.Description[];
+    readonly descriptions: IRow.Description[];
 
     /**
      * ### 하이퍼 링크
      *
      * @description 해당 필드가 not null 이면 title 전체가 `<a href>` 태그로 감싸진다.
      */
-    link?: string;
+    readonly link?: string;
   }
 }

@@ -1,17 +1,20 @@
 import { DateTime } from 'luxon';
-import { PropsWithChildren } from 'react';
 import { IProject } from './IProject';
 import { CommonRows } from '../common/CommonRow';
 import { IRow } from '../common/IRow';
 import Util from '../common/Util';
 import { EmptyRowCol } from '../common';
 
-export default function ProjectRow({ payload }: PropsWithChildren<{ payload: IProject.Payload }>) {
+export default function ProjectRow({ list }: { readonly list: IProject.Payload['list'] }) {
   return (
     <EmptyRowCol>
-      {payload.list.map((item, index) => {
-        return <CommonRows key={index.toString()} payload={serialize(item)} index={index} />;
-      })}
+      {list.map((item, index) => (
+        <CommonRows
+          key={`${item.category}:${item.where}:${item.startedAt}:${item.title}`}
+          payload={serialize(item)}
+          index={index}
+        />
+      ))}
     </EmptyRowCol>
   );
 }
@@ -22,13 +25,13 @@ function serialize(payload: IProject.Item): IRow.Payload {
     DATE_FORMAT.YYYY_DOT_LL,
   );
   const title = (() => {
-    if (payload.endedAt) {
-      const endedAt = DateTime.fromFormat(payload.endedAt, DATE_FORMAT.YYYY_LL).toFormat(
-        DATE_FORMAT.YYYY_DOT_LL,
-      );
-      return `${startedAt} ~ ${endedAt}`;
-    }
-    return `${startedAt} ~`;
+    if (payload.endedAt === payload.startedAt) return startedAt;
+    if (payload.endedAt === undefined) return `${startedAt} ~ 현재`;
+
+    const endedAt = DateTime.fromFormat(payload.endedAt, DATE_FORMAT.YYYY_LL).toFormat(
+      DATE_FORMAT.YYYY_DOT_LL,
+    );
+    return `${startedAt} ~ ${endedAt}`;
   })();
 
   return {
@@ -37,7 +40,7 @@ function serialize(payload: IProject.Item): IRow.Payload {
     },
     right: {
       title: payload.title,
-      subTitle: payload.where,
+      subTitle: `${payload.category} · ${payload.where}`,
       descriptions: payload.descriptions,
     },
   };

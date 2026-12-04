@@ -19,7 +19,7 @@ export const Article = {
 
 function Component({ payload }: PropsWithChildren<{ payload: Payload }>) {
   return (
-    <CommonSection title="ARTICLE">
+    <CommonSection title="인터뷰">
       <ArticleRow payload={payload} />
     </CommonSection>
   );

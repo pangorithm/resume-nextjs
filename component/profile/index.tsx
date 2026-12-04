@@ -1,4 +1,4 @@
-import { Row, Col, Alert } from 'reactstrap';
+import { Row, Col } from 'reactstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { PropsWithChildren } from 'react';
 import ProfileContact from './contact';
@@ -29,8 +29,8 @@ function Component({ payload }: PropsWithChildren<{ payload: Payload }>) {
         </Col>
         <Col md={9} sm={12}>
           {createNameArea(name)}
-          {createProfileContactMap(contact)}
           {createNoticeArea(notice)}
+          {createProfileContactMap(contact)}
         </Col>
       </Row>
     </div>
@@ -64,10 +64,10 @@ function createProfileContactMap(contacts: Payload['contact']) {
 function createNoticeArea(notice: Payload['notice']) {
   return (
     <EmptyRowCol>
-      <Alert color="secondary" role="alert" className="mt-3">
+      <p className="lead text-center text-md-left mb-0">
         {notice.icon ? <FontAwesomeIcon className="mr-2" icon={notice.icon} /> : ''}
         {notice.title}
-      </Alert>
+      </p>
     </EmptyRowCol>
   );
 }

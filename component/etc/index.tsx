@@ -22,7 +22,7 @@ export const Etc = {
 
 function Component({ payload }: PropsWithChildren<{ payload: Payload }>) {
   return (
-    <CommonSection title="ETC">
+    <CommonSection title="자격과 기타 이력">
       <EducationRow payload={payload} />
     </CommonSection>
   );

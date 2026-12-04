@@ -1,190 +1,43 @@
 import { ISkill } from '../component/skill/ISkill';
 
-const programmingLanguages: ISkill.Skill = {
-  category: 'Programming Languages',
-  items: [
-    {
-      title: 'Rust',
-      level: 2,
-    },
-    {
-      title: 'JavaScript',
-      level: 3,
-    },
-    {
-      title: 'TypeScript',
-      level: 2,
-    },
-    {
-      title: 'Java',
-      level: 2,
-    },
-    {
-      title: 'Go',
-      level: 1,
-    },
-  ],
-};
-
-const frontendDevelopment: ISkill.Skill = {
-  category: 'Frontend FameWorks & Libraries',
-  items: [
-    {
-      title: 'React',
-      level: 2,
-    },
-    {
-      title: 'Recoil',
-      level: 1,
-    },
-    {
-      title: 'Solid',
-      level: 1,
-    },
-    {
-      title: 'JSP',
-      level: 1,
-    },
-    {
-      title: 'Tauri',
-      level: 1,
-    },
-  ],
-};
-
-const backendDevelopment: ISkill.Skill = {
-  category: 'Backend FameWorks & Libraries',
-  items: [
-    {
-      title: 'bun.js',
-      level: 1,
-    },
-    {
-      title: 'Node.js',
-      level: 3,
-    },
-    {
-      title: 'Express.js',
-      level: 3,
-    },
-    {
-      title: 'Koa.js',
-      level: 3,
-    },
-    {
-      title: 'Nest.js',
-      level: 3,
-    },
-    {
-      title: 'Socket.io',
-      level: 2,
-    },
-    {
-      title: 'Spring',
-      level: 2,
-    },
-    {
-      title: 'Axum',
-      level: 2,
-    },
-    {
-      title: 'Tonic',
-      level: 2,
-    },
-  ],
-};
-
-const infra: ISkill.Skill = {
-  category: 'Infrastructure',
-  items: [
-    {
-      title: 'Linux(RedHat)',
-    },
-    {
-      title: 'NCP',
-    },
-    {
-      title: 'Nginx',
-    },
-    {
-      title: 'Haproxy',
-    },
-    {
-      title: 'ProxySQL',
-    },
-    {
-      title: 'MariaDB',
-    },
-    {
-      title: 'GaleraCluster',
-    },
-    {
-      title: 'postgreSQL',
-    },
-    {
-      title: 'Redis',
-    },
-    {
-      title: 'Podman',
-    },
-    {
-      title: 'Grafana',
-    },
-    {
-      title: 'Prometheus',
-    },
-  ],
-};
-
-const tools: ISkill.Skill = {
-  category: 'Tools & IDEs',
-  items: [
-    {
-      title: 'Vim',
-    },
-    {
-      title: 'VS Code',
-    },
-    {
-      title: 'WSL',
-    },
-    {
-      title: 'Git',
-    },
-    {
-      title: 'Github',
-    },
-  ],
-};
-
-const misc: ISkill.Skill = {
-  category: 'Misc',
-  items: [
-    {
-      title: 'Running',
-    },
-    {
-      title: 'Climbing',
-    },
-    {
-      title: 'Cycling',
-    },
-    {
-      title: 'Algorithm Problem Solving',
-    },
-    {
-      title: 'DIY Crafting',
-    },
-    {
-      title: 'Joke Telling',
-    },
-  ],
-};
-
 const skill: ISkill.Payload = {
   disable: false,
-  skills: [programmingLanguages, frontendDevelopment, backendDevelopment, infra, tools, misc],
-  tooltip: '1: 기초 수준\n2: 취미 개발 수준\n3: Production 개발 가능 수준',
+  skills: [
+    {
+      category: '인프라와 플랫폼',
+      items: [
+        { title: 'Ansible', level: 3 },
+        { title: 'Kubernetes', level: 3 },
+        { title: 'HAProxy / keepalived', level: 3 },
+        { title: 'Helm', level: 2 },
+        { title: 'Podman / Docker', level: 2 },
+        { title: 'Linux / systemd', level: 2 },
+      ],
+    },
+    {
+      category: '관측과 데이터',
+      items: [
+        { title: 'VictoriaMetrics / Prometheus exporter', level: 3 },
+        { title: 'Grafana / Alertmanager', level: 3 },
+        { title: 'MariaDB / ProxySQL', level: 2 },
+        { title: 'PostgreSQL / Redis', level: 2 },
+        { title: 'OpenTelemetry', level: 2 },
+      ],
+    },
+    {
+      category: '개발과 AI 운영',
+      items: [
+        { title: 'JavaScript / Node.js', level: 3 },
+        { title: 'Shell', level: 3 },
+        { title: 'LLM 에이전트 / MCP', level: 3 },
+        { title: 'Go', level: 2 },
+        { title: 'Python', level: 2 },
+        { title: 'TypeScript / Java', level: 1 },
+      ],
+    },
+  ],
+  legend:
+    '3 설계 주도: 구조를 결정하고 AI 산출물의 결함을 바로잡습니다.\n2 구축·운영: 변경의 영향을 판단하고 결과를 검증합니다.\n1 활용: 연동·시험 또는 유지보수 경험이 있습니다.',
 };
 
 export default skill;

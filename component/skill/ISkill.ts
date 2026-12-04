@@ -14,11 +14,8 @@ export declare namespace ISkill {
      */
     skills: Skill[];
 
-    /** ### 수치에 대한 설명
-     *
-     * @description 'SKILL' 타이틀 옆에 붙는 tooltip 이다.
-     */
-    tooltip?: string;
+    /** 기술 수준 배지의 의미. 인쇄본에서도 보이도록 본문에 표시한다. */
+    legend?: string;
   }
 
   export interface Skill {

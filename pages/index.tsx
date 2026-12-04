@@ -25,12 +25,12 @@ function Yosume() {
         <title>{Payload._global.headTitle}</title>
         <link rel="shortcut icon" href={Payload._global.favicon} />
       </Head>
-      <Container style={Style.global}>
+      <Container tag="main" style={Style.global}>
         <Profile.Component payload={Payload.profile} />
         <Introduce.Component payload={Payload.introduce} />
-        <Skill.Component payload={Payload.skill} />
         <Experience.Component payload={Payload.experience} />
         <Project.Component payload={Payload.project} />
+        <Skill.Component payload={Payload.skill} />
         {/* <OpenSource.Component payload={Payload.openSource} /> */}
         {/* <Presentation.Component payload={Payload.presentation} /> */}
         <Article.Component payload={Payload.article} />

@@ -4,41 +4,309 @@ const project: IProject.Payload = {
   disable: false,
   list: [
     {
-      title: '별무리(가제)',
-      startedAt: '2025-09',
-      where: '개인 프로젝트',
+      title: '로또·연금복권 당첨 기록과 예측 검증',
+      startedAt: '2026-11',
+      endedAt: '2026-11',
+      category: '개인',
+      where: 'pangorithm',
       descriptions: [
         {
-          content: '웹뷰 기반 크로스 플랫폼 소모임 관리 애플리케이션',
+          content:
+            '로또 6/45 1,251회와 연금복권 당첨 결과, 추첨·운영 변경 이력을 출처와 함께 SQLite로 정리. Rust 데몬으로 과거 회차를 재생해 예측 티켓의 적중률을 무작위 5장과 비교',
         },
         {
-          content: '아키텍처 및 기술 스택 설계 단계',
+          content:
+            'AI 활용: 수집 범위와 검증 방법은 직접 정하고, 데이터 수집·구현·재생 검증은 AI 에이전트가 맡음 (커밋 21건 모두 AI 공동 작성)',
         },
         {
-          content: 'Tauri, JavaScript, Solid, Rust, Axum, Tonic',
+          content: '프로젝트 깃허브',
+          href: 'https://github.com/pangorithm/lotto',
         },
       ],
     },
     {
-      title: 'MineCraft-BDS 개인 서버 구축',
-      startedAt: '2025-06',
-      endedAt: '2025-08',
-      where: '개인 프로젝트',
+      title: '응용 서비스 구조 단위 표준화와 이전',
+      startedAt: '2026-11',
+      endedAt: '2026-12',
+      category: '업무',
+      where: 'TNH',
       descriptions: [
         {
-          content: 'MineCraft Bedrock Edition 개인 서버 구축',
+          content:
+            '게이트웨이 라우팅·앱 노드·DB 쓰기 1/읽기 복제 2·네트워크 정책·구조별 시크릿 격리를 담은 구조 단위 템플릿을 만들고, 단계 스위치로 기존 단위를 무중단 이전',
         },
         {
           content:
-            'child-process로 BDS 서버 구동기 실행 및 서버 명령 전송, bedrock-protocol을 통한 이벤트 패킷 처리(파싱, 프록싱, 변조), 이벤트 처리를 위한 gRPC 서버',
+            'AI 활용: AI가 템플릿·플레이북·계획서를 쓰고 모의 실행까지 수행. 모의 실행에서 YAML 불리언 해석 실패 등 결함을 잡고, 이름 체계·정적 파일 서빙 주체 같은 설계는 직접 결정',
+        },
+      ],
+    },
+    {
+      title: '배포 경로 일원화와 이미지 취약점 대응',
+      startedAt: '2026-11',
+      endedAt: '2026-12',
+      category: '업무',
+      where: 'TNH',
+      descriptions: [
+        {
+          content:
+            '구조별 순차 배포 워크플로와 신규 서비스 2종의 중앙 빌드·CI를 구성. 이미지 검사에서 Critical 취약점 15건을 찾아 배포를 보류하고, 조치된 버전으로 단계별 배포',
+        },
+      ],
+    },
+    {
+      title: '개인 운영 기록 저장소와 운영 에이전트',
+      startedAt: '2026-11',
+      category: '업무',
+      where: 'TNH',
+      descriptions: [
+        {
+          content:
+            '개인 업무용 저장소를 현재 상태·절차·이력으로 나눠 설계하고, 인벤토리 경량 DB·서버 연결 탐색·서버 문서 423개 생성 도구를 만듦. 변경 33건·장애 14건을 기록',
         },
         {
           content:
-            'Bedrock Dedicated Server, JavaScript, bedrock-protocol, Rust, tokio-tungstenite, tonic',
+            'AI 활용: 운영 에이전트 지침(약 300줄)을 직접 써서 조회·진단·계획서 작성은 AI가, 승인과 설계 결정은 직접 수행. AI의 실수(비밀값 출력 5건 등)를 기록하고 통제 장치를 보강',
+        },
+      ],
+    },
+    {
+      title: '운영 장애 대응',
+      startedAt: '2026-11',
+      endedAt: '2026-12',
+      category: '업무',
+      where: 'TNH',
+      descriptions: [
+        {
+          content:
+            '업데이트 서버 504(경로 누락), 문자 발송 11시간 중단, 시크릿 저장소 데이터 유실 등 장애 14건의 원인을 로그·지표로 규명하고 복구',
         },
         {
           content:
-            '모장의 버전 업데이트 주기에 맞춘 업데이트 불가로 인한 운영 중단, 추후 서버 구동기 버전 자동 업데이트 구축 후 재운영 예정',
+            'AI 활용: 타임라인 정리와 근거 수집은 AI에게 맡기고, 원인 판정과 재발 방지 방향은 직접 결정',
+        },
+      ],
+    },
+    {
+      title: '컨테이너 플랫폼과 서비스 이관',
+      startedAt: '2026-10',
+      endedAt: '2026-11',
+      category: '업무',
+      where: 'TNH',
+      descriptions: [
+        {
+          content:
+            'Kubernetes의 네트워크·로드밸런서·스토리지·관측성 결정을 문서로 남긴 뒤 설치를 자동화하고, 암호화 스냅샷 백업과 복원 가이드를 작성',
+        },
+        {
+          content:
+            '사용 기록으로 쓰기 여부를 판정해 미사용 앱과 빈 DB 7개를 이관에서 제외하고, 공용 Helm 차트 기반 배포 도구로 전환',
+        },
+      ],
+    },
+    {
+      title: '정보보호 인증 대응',
+      startedAt: '2026-09',
+      endedAt: '2026-12',
+      category: '업무',
+      where: 'TNH',
+      descriptions: [
+        {
+          content:
+            '보안 에이전트와 감사 규칙 배포, sudoers 일괄 조치, 서비스 포트·방화벽 현황 자동 보고, 심사 증적 수집 런북 작성. LB 접근 로그를 보안 로그 수집에 편입',
+        },
+        {
+          content:
+            'AI 활용: 보안 로그 수집은 AI가 부하 추정·플레이북 수정·계획서 작성·대수별 적용을 맡고, 적용 시각과 제외 대상은 직접 결정',
+        },
+      ],
+    },
+    {
+      title: 'TSP 게임 개발 기반',
+      startedAt: '2026-08',
+      endedAt: '2026-09',
+      category: '개인',
+      where: 'pangorithm',
+      descriptions: [
+        {
+          content:
+            'Tauri v2·SolidJS·Phaser 기반 데스크톱·모바일 게임 템플릿을 만들고, 네트워크 연결은 Rust 네이티브 계층이 맡도록 경계를 정함. Chromium·WebKit E2E와 번들 크기·의존성 감사 CI를 구성',
+        },
+        {
+          content:
+            'Rust(Axum) 공통 백엔드에 게임별 데이터 격리, 게스트 인증과 refresh token 재사용 감지, revision 기반 저장 슬롯, 분산 WebSocket 전달을 구현',
+        },
+        {
+          content:
+            '템플릿으로 체스에서 착안한 전술 디펜스 게임 Bastion Gambit을 시작해 계산 엔진·결정적 전투 준비·Phaser 전장 화면을 구현 (비공개)',
+        },
+        {
+          content:
+            'AI 활용: 아키텍처 경계와 품질 기준은 직접 정하고, 구현·E2E 테스트·CI 구성은 AI 에이전트가 맡음 (4개 저장소 커밋 203건 중 194건 AI 공동 작성)',
+        },
+        {
+          content: '템플릿 깃허브',
+          href: 'https://github.com/pangorithm/TSP-template',
+        },
+        {
+          content: '백엔드 깃허브',
+          href: 'https://github.com/pangorithm/TSP-backend',
+        },
+      ],
+    },
+    {
+      title: '서버 공통 초기화 자동화',
+      startedAt: '2026-08',
+      endedAt: '2026-12',
+      category: '업무',
+      where: 'TNH',
+      descriptions: [
+        {
+          content:
+            '자산대장을 통합해 서버 527대를 관리 대상으로 편입. Ansible로 시간 동기화·인증 등록·접속 방식을 표준화하고, root 접속이 막힌 16대와 구형 OS까지 지원',
+        },
+      ],
+    },
+    {
+      title: '운영 지표를 조회하는 AI 봇',
+      startedAt: '2026-08',
+      endedAt: '2026-09',
+      category: '업무',
+      where: 'TNH',
+      descriptions: [
+        {
+          content:
+            '지표 조회용 MCP 서버를 개발해 자체 호스팅 LLM 기반 팀 메신저 봇에 연결하고, 질문을 분배하는 에이전트와 지표를 조회하는 에이전트의 역할을 분리',
+        },
+      ],
+    },
+    {
+      title: '운영 관리 에이전트',
+      startedAt: '2026-07',
+      endedAt: '2026-09',
+      category: '업무',
+      where: 'TNH',
+      descriptions: [
+        {
+          content:
+            'Go로 DB 덤프 백업 에이전트를 개발해 테이블 잠금과 복제 정지를 줄이고 운영 대상 6곳에서 무중단 백업에 성공. 백업·존재 검증·정리를 정기 워크플로로 자동화',
+        },
+        {
+          content:
+            'Go로 메시지 발송 관측 수집기를 개발해 발송 실적을 3.8~10.4% 부풀리던 중복 조인을 수정하고, 노드별 미접수 여부를 확인할 수 있게 개선',
+        },
+        {
+          content:
+            'AI 활용: 저장 정책·판정 기준 같은 스펙은 직접 정하고 구현은 AI가 맡음(커밋 117건 중 110건). 실제 DB 시험 실행과 원본 대조로 스냅샷 오선택·집계 중복 같은 AI 코드의 결함을 찾아 고침',
+        },
+      ],
+    },
+    {
+      title: '통합 모니터링 플랫폼',
+      startedAt: '2026-06',
+      endedAt: '2026-12',
+      category: '업무',
+      where: 'TNH',
+      descriptions: [
+        {
+          content:
+            'VictoriaMetrics 기반 수집·알림·대시보드를 설계하고 알림 심각도를 X.733 기준 4단계로 표준화. 알림 규칙 배포 시간을 29초에서 1초로 단축',
+        },
+        {
+          content:
+            'AI 활용: 에이전트 작업 지침으로 AI가 라벨 체계와 등록 규칙을 따르게 하고, 알림 규칙·대시보드 작성은 AI에게 맡김. 임계값은 실측으로 검증해 상시 오탐과 고장 난 멈춤 알림을 찾아냄',
+        },
+      ],
+    },
+    {
+      title: '가상자산 매매 전략 모의 검증 데몬',
+      startedAt: '2026-05',
+      category: '개인',
+      where: 'pangorithm',
+      descriptions: [
+        {
+          content:
+            'Rust로 업비트·빗썸 공개 시세를 수집하고, 거래비용과 운영비를 뺀 월평균 수익률로 현물 전략을 비교하는 모의매매 데몬을 개발. 실제 주문은 제출하지 않음',
+        },
+        {
+          content:
+            'Podman Compose와 systemd로 상시 운영하며, 시장 기록 SQLite 저널을 총량 상한 안에서 회전하도록 개선 (비공개 저장소, 커밋 406건)',
+        },
+        {
+          content:
+            'AI 활용: 전략 비교 기준·위험 한도·운영 원칙은 직접 정하고, 구현·테스트·운영 기록은 AI 에이전트가 맡음 (커밋 406건 중 332건 AI 공동 작성)',
+        },
+      ],
+    },
+    {
+      title: 'Aire 소그룹 메신저',
+      startedAt: '2026-04',
+      endedAt: '2026-05',
+      category: '개인',
+      where: 'pangorithm',
+      descriptions: [
+        {
+          content:
+            'Rust(Tauri·Axum·Tonic)와 SolidJS로 클라이언트·REST API·gRPC·WebSocket을 6개 저장소로 나눠 개발. 인증과 DB 접근은 gRPC 서비스 한곳으로 모음',
+        },
+        {
+          content:
+            'WebSocket 서버가 Redis Streams로 받은 메시지를 gRPC로 저장하게 하고, 멀티 디바이스 세션·세션 검증·Flyway 마이그레이션을 적용 (비공개, 커밋 300여 건)',
+        },
+        {
+          content:
+            'AI 활용: 서비스 컨셉·저장소 구조·라이선스 전략을 개발 지침 문서로 정하고, 구현은 AI 에이전트에게 맡김',
+        },
+      ],
+    },
+    {
+      title: '자체 호스팅 홈 서버 운영',
+      startedAt: '2026-01',
+      category: '개인',
+      where: 'pangorithm',
+      descriptions: [
+        {
+          content:
+            'Rootless Podman과 systemd로 Gitea·HAProxy·nginx·PostgreSQL·Grafana·Immich·Open WebUI 등 자체 호스팅 서비스를 5개 묶음으로 나눠 운영 (커밋 123건)',
+        },
+        {
+          content:
+            '운영 계정에는 서비스별 시작·중지·상태 확인만 허용하는 sudo 규칙을 두고, 보안 점검 결과를 문서로 관리',
+        },
+        {
+          content:
+            'AI 활용: 서비스 구성과 보안 원칙은 직접 정하고, Compose 작성과 서비스 업그레이드는 AI 에이전트가 맡음 (커밋 123건 중 82건 AI 공동 작성)',
+        },
+      ],
+    },
+    {
+      title: '서버별 DB 접속정보 자동 구성',
+      startedAt: '2025-11',
+      endedAt: '2026-01',
+      category: '업무',
+      where: 'TNH',
+      descriptions: [
+        { content: 'Vault 에이전트 템플릿으로 각 서버에 필요한 DB 접속정보를 생성하도록 자동화' },
+      ],
+    },
+    {
+      title: '시험 DB 자동 구성',
+      startedAt: '2025-08',
+      endedAt: '2026-08',
+      category: '업무',
+      where: 'TNH',
+      descriptions: [{ content: '운영과 같은 구조의 시험 DB 생성과 갱신을 자동화' }],
+    },
+    {
+      title: 'Minecraft-BDS',
+      startedAt: '2025-05',
+      endedAt: '2025-08',
+      category: '개인',
+      where: 'pangorithm',
+      descriptions: [
+        {
+          content:
+            'JavaScript로 전용 서버에 명령을 보내고 Rust와 gRPC로 게임 이벤트를 처리. 게임 업데이트 주기에 맞추기 어려워 운영을 중단',
         },
       ],
     },
@@ -46,58 +314,50 @@ const project: IProject.Payload = {
       title: '홈 AI 서버 구축',
       startedAt: '2025-03',
       endedAt: '2025-03',
-      where: '개인 프로젝트',
+      category: '개인',
+      where: 'pangorithm',
       descriptions: [
         {
-          content: 'open-webui & Ollama 기반 개인 AI(DeepSeek) 서버 구축',
+          content: 'Ollama에서 DeepSeek 모델을 실행하고 Open WebUI를 연결해 로컬 대화 환경을 구축',
         },
       ],
     },
-    // {
-    //   title: '오픈마켓 서비스 플랫폼 리팩토링',
-    //   startedAt: '2023-11',
-    //   where: '네이버클라우드 AIaaS 개발자 과정 7기 수료생 모임',
-    //   descriptions: [
-    //     // {
-    //     //   content:
-    //     //     'Initiated and lead a collaborative project aimed at optimizing the Linux Kernel for various hardware architectures.',
-    //     // },
-    //     // {
-    //     //   content:
-    //     //     'Achieved significant improvements in system performance and resource management.',
-    //     //   weight: 'MEDIUM',
-    //     //   descriptions: [
-    //     //     { content: '30% improvement in system resource efficiency' },
-    //     //     { content: 'Job Scheduler Refactor and Optimization' },
-    //     //   ],
-    //     // },
-    //     {
-    //       content: '프로젝트 깃허브',
-    //       href: 'https://github.com/orgs/NC7-BleuAuction/repositories',
-    //     },
-    //   ],
-    // },
+    {
+      title: '다중 DB 동기화 도구',
+      startedAt: '2024-09',
+      endedAt: '2026-09',
+      category: '업무',
+      where: 'TNH',
+      descriptions: [
+        {
+          content:
+            '여러 DB에 같은 스키마와 쿼리를 일괄 적용하는 도구를 개발하고 연결 풀·타임아웃·감사 로그를 구성',
+        },
+      ],
+    },
+    {
+      title: '진료 관리 솔루션 기능 개발',
+      startedAt: '2024-01',
+      endedAt: '2025-03',
+      category: '업무',
+      where: 'TNH',
+      descriptions: [
+        {
+          content:
+            '예약 API에 상태 반환과 발송 시각 설정을 반영하고, 자격별 본인부담금 산정 오류를 수정',
+        },
+      ],
+    },
     {
       title: 'SNS 서비스 플랫폼 개발',
       startedAt: '2023-10',
       endedAt: '2023-10',
+      category: '교육',
       where: '네이버클라우드 AIaaS 개발자 과정 7기',
       descriptions: [
         {
           content:
-            '현대인들에게 웹 푸시 알림과 다국어 커뮤니케이션이 가능한 실시간 채팅 기능을 제공하는 SNS 서비스 개발',
-        },
-        {
-          content:
-            'React, Redux, Express, Socket.io, Spring, MySQL, MongoDB, Redis, NaverCloudPlatform 등을 사용하여 서비스 개발',
-        },
-        {
-          content:
-            '팀장, PM, 마이페이지·알림·채팅 번역 서브 시스템, Git 관리자, API 아키텍처 설계, ERD 설계, 팀원 개발 상담 수행',
-        },
-        {
-          content:
-            '팀장으로써 프로젝트를 진행 및 조율하며 프로젝트 문서화, 협업, 클라우드 서버 배포 등을 경험',
+            '팀장으로 API와 데이터 모델을 설계하고 웹 푸시 알림과 실시간 채팅 번역을 구현. 개발 일정 조율과 클라우드 배포를 담당',
         },
         {
           content: '프로젝트 상세 설명',
@@ -108,26 +368,17 @@ const project: IProject.Payload = {
           content: '프로젝트 깃허브',
           href: 'https://github.com/NC7-1st-TeamProject-1st-Team/2nd-sns-notification-system',
         },
-        {
-          content: '구버전 프로젝트 깃허브',
-          href: 'https://github.com/NC7-1st-TeamProject-1st-Team/sns-notification-system',
-        },
       ],
     },
     {
       title: '웹 커뮤니티 개발',
       startedAt: '2023-01',
       endedAt: '2023-03',
-      where: '개인 프로젝트',
+      category: '개인',
+      where: 'pangorithm',
       descriptions: [
         {
-          content: 'JS 풀스택 프로젝트 ',
-        },
-        {
-          content: 'React, Redux, Koa, Socket.io, MySQL, MongoDB 등을 사용하여 서비스 개발',
-        },
-        {
-          content: '풀스택 개발을 통한 FrontEnd와 BackEnd의 전반적인 경험과 이해',
+          content: 'React와 Redux로 커뮤니티 화면을 만들고 Koa와 Socket.io로 백엔드를 구현',
         },
         {
           content: '프로젝트 깃허브',
