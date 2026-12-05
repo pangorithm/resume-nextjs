@@ -388,12 +388,52 @@ const project: IProject.Payload = {
       where: 'pangorithm',
       descriptions: [
         {
-          content: '로컬 LLM 서빙',
+          content: '소비자 GPU 2장으로 로컬 LLM 추론 서버 구축·운영',
           weight: 'MEDIUM',
           descriptions: [
             {
               content:
-                'Ollama로 시작해 지금은 Windows WSL 호스트에서 llama.cpp와 Strata로 Qwen 모델을 서빙하고, Open WebUI로 대화 환경을 제공',
+                'RTX 4070 Ti SUPER 16GB와 RTX 5060 Ti 16GB를 단 소비자 PC(Ryzen 5 7600, RAM 64GB)에서 Windows 네이티브 Strata로 Qwen3.8-Flash-Next(IQ3_XXS)를 서빙. 기본 모델은 응답 거부 완화(abliterated) 체크포인트',
+            },
+            {
+              content:
+                '두 GPU 레이어 분할, 슬롯 2개 × 65,536토큰, 전문가 가중치 RAM 예산 32GiB로 구성하고, 런타임과 모델 파일을 PCIe 5.0 NVMe에 두어 자동 시작과 시작·종료 제어를 검증',
+            },
+            {
+              content:
+                '초기에는 Ollama, WSL systemd 서비스와 llama.cpp로 Qwen3.8-27B GGUF를 구축·비교했고, llama.cpp는 로컬 대체 런타임으로 유지. Open WebUI로 대화 환경 제공',
+            },
+          ],
+        },
+        {
+          content: '동일 API로 클라우드 → 로컬 전환과 컨텍스트 검증',
+          weight: 'MEDIUM',
+          descriptions: [
+            {
+              content:
+                'OpenAI 호환 API의 엔드포인트와 모델 별칭을 고정해, 클라이언트 설정을 바꾸지 않고 Strata와 llama.cpp를 교체할 수 있게 구성',
+            },
+            {
+              content:
+                'OpenCode·oh-my-opencode는 GPT를 우선 쓰고 장애나 사용량 한도 시 로컬 Qwen으로 전환. 대상 토크나이저로 컨텍스트와 출력 여유를 확인해 한도를 넘는 대화와 검증할 수 없는 이미지는 자동 전환을 차단하고, 실제 API 도구 호출·토큰 한도 검사와 모의 전환 검사를 통과',
+            },
+          ],
+        },
+        {
+          content: '실측 기반 런타임·메모리 최적화',
+          weight: 'MEDIUM',
+          descriptions: [
+            {
+              content:
+                'Qwen4-35B-A3B(Q4_K_M)를 llama.cpp(MTP, 64K·1슬롯)로 설치해 같은 PC에서 비교. 입력 약 4.1K·출력 256토큰 3회 중앙값 기준 첫 토큰 4.36초 → 1.58초, 생성 44.0 → 59.6 tok/s, 시험 후 가용 RAM 7.0 → 24.3GiB (모델·양자화·런타임·슬롯 구성이 모두 다른 시스템 비교)',
+            },
+            {
+              content:
+                '36GB 모델 파일 중 약 14.1GB인 n-gram 테이블은 SSD에서 필요할 때 읽게 해 두 GPU VRAM 합계 약 25.7GiB로 운용',
+            },
+            {
+              content:
+                '코딩 검증과 속도는 Qwen4가 앞섰지만 응답 거부 성향 때문에 자동 시작은 Strata만 두고, Qwen4는 수동 전환 후보로 확정',
             },
           ],
         },
@@ -407,7 +447,7 @@ const project: IProject.Payload = {
             },
             {
               content:
-                'OpenClaw를 rootless Podman으로 배포해 Telegram·Slack에서 사용. 메인 모델은 클라우드 GPT, 실패 시 로컬 Qwen으로 넘어가고 메모리 임베딩은 llama.cpp로 로컬 처리',
+                'OpenClaw를 rootless Podman으로 배포해 Telegram·Slack에서 사용. 메인 모델은 클라우드 GPT이고, 실패 시 LAN의 Windows 추론 서버 Qwen으로 넘어가도록 연동해 격리된 모의 HTTP 429로 로컬 응답을 확인. 메모리 임베딩은 llama.cpp로 로컬 처리',
             },
             {
               content:
