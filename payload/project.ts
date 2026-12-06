@@ -454,7 +454,7 @@ const project: IProject.Payload = {
           descriptions: [
             {
               content:
-                '16GB GPU 2장을 단 소비자 PC에서 Windows 네이티브 Strata로 Qwen3.8-Flash-Next를 서빙하고, llama.cpp는 대체 런타임으로 유지',
+                '16GB GPU 2장을 단 소비자 PC에서 Windows 네이티브 llama.cpp로 Qwen4-35B-A3B(Q4_K_M)를 128K 컨텍스트로 서빙하고 Windows 로그인 시 자동 시작. 이전 기본인 Strata(Qwen3.8-Flash-Next)는 수동 전환용으로 유지',
             },
             {
               content:
@@ -463,12 +463,16 @@ const project: IProject.Payload = {
           ],
         },
         {
-          content: '실측 기반 런타임 비교',
+          content: '실측 기반 런타임·컨텍스트 선택',
           weight: 'MEDIUM',
           descriptions: [
             {
               content:
-                'Qwen4-35B-A3B(llama.cpp)를 같은 PC에서 비교해 첫 토큰 4.36초 → 1.58초, 생성 44.0 → 59.6 tok/s를 확인 (입력 약 4.1K·출력 256토큰 3회 중앙값, 모델·런타임·구성이 모두 다른 시스템 비교). 업무 적합성을 기준으로 자동 시작 모델은 유지하고 수동 전환 후보로 둠',
+                '기존 Strata 구성과 Qwen4-35B-A3B(llama.cpp)를 같은 PC에서 비교해 첫 토큰 4.36초 → 1.58초, 생성 44.0 → 59.6 tok/s를 확인 (입력 약 4.1K·출력 256토큰 3회 중앙값, 모델·런타임·구성이 모두 다른 시스템 비교). 코딩·에이전트 성능과 가용 RAM을 우선해 Qwen4를 기본으로 전환',
+            },
+            {
+              content:
+                '96K와 128K를 따로 실측해 같은 73,742토큰 입력의 첫 응답이 22.1초와 22.9초로 차이가 작은 것을 확인하고 128K를 채택',
             },
           ],
         },
