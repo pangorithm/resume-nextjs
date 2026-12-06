@@ -20,7 +20,7 @@ const experience: IExperience.Payload = {
       startedAt: '2024-01',
       endedAt: '2024-02',
       descriptions: ['진료 관리 솔루션 고객지원과 유지보수, 기능 개발'],
-      skillKeywords: ['JavaScript', 'TypeScript', 'JQuery', 'Express.js', 'Koa.js'],
+      skillKeywords: ['JavaScript', 'TypeScript', 'jQuery', 'Express.js', 'Koa.js'],
     },
   ],
 };

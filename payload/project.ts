@@ -35,11 +35,11 @@ const project: IProject.Payload = {
           descriptions: [
             {
               content:
-                '운영 에이전트 지침(약 300줄)을 직접 써서 조회·진단·계획서 작성은 AI가, 승인과 설계 결정은 직접 수행',
+                '승인과 설계 결정은 직접 하고, 조회·진단·계획서 작성은 AI 에이전트가 맡음. 이를 위한 운영 에이전트 지침(약 300줄)을 직접 작성',
             },
             {
               content:
-                '장애는 타임라인 정리와 근거 수집을 AI에게 맡기고, 원인 판정과 재발 방지 방향은 직접 결정',
+                '장애 원인 판정과 재발 방지 방향은 직접 정하고, 타임라인 정리와 근거 수집은 AI 에이전트가 맡음',
             },
             {
               content: 'AI의 실수(비밀값 출력 5건 등)를 기록하고 통제 장치를 보강',
@@ -51,7 +51,6 @@ const project: IProject.Payload = {
     {
       title: '컨테이너 플랫폼 구축과 서비스 이전',
       startedAt: '2026-10',
-      endedAt: '2026-12',
       category: '업무',
       where: 'TNH',
       descriptions: [
@@ -101,7 +100,59 @@ const project: IProject.Payload = {
           descriptions: [
             {
               content:
-                'AI가 템플릿·플레이북·계획서를 쓰고 모의 실행까지 수행. 모의 실행에서 YAML 불리언 해석 실패 등 결함을 잡고, 이름 체계·정적 파일 서빙 주체 같은 설계는 직접 결정',
+                '이름 체계·정적 파일 서빙 주체 같은 설계는 직접 정하고, 템플릿·플레이북·계획서 작성과 모의 실행은 AI 에이전트가 맡음. 모의 실행에서 YAML 불리언 해석 실패 등 결함을 잡아냄',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Shared Space 일정·장소 공유 앱',
+      startedAt: '2026-09',
+      category: '개인',
+      where: 'pangorithm-org',
+      descriptions: [
+        {
+          content: '앱과 조회 전용 웹 (비공개)',
+          weight: 'MEDIUM',
+          descriptions: [
+            {
+              content:
+                'Tauri v2·SolidJS로 Windows·Android 앱과 조회 전용 웹을 만들고, Google·Kakao 로그인, 공유 공간의 일정·장소·메모, 캘린더 일정 선택 공유, 공간 테마를 구현. 갱신 토큰은 OS 보안 저장소에만 보관하며, 운영 서버에 배포해 앱 스토어에는 게시하지 않고 개인적으로 사용 중',
+            },
+            {
+              content: '설치 파일 깃허브',
+              href: 'https://github.com/pangorithm-org/shared-space-downloads',
+            },
+          ],
+        },
+        {
+          content: '공통 인증과 서비스 백엔드 (비공개)',
+          weight: 'MEDIUM',
+          descriptions: [
+            {
+              content:
+                'Rust(Axum)로 여러 앱이 함께 쓰는 공통 인증·알림 서비스(Ed25519 JWT, 회전형 갱신 세션)와 Shared Space 백엔드를 나눠 개발하고, 서비스별 PostgreSQL DB를 분리',
+            },
+          ],
+        },
+        {
+          content: '배포 (비공개)',
+          weight: 'MEDIUM',
+          descriptions: [
+            {
+              content:
+                '이미지 빌드와 Ansible 배포 정의를 별도 저장소로 모아 홈 서버에 테스트·운영 환경을 분리 배포. 스키마 호환성 검토 표시가 없는 이미지는 배포를 거부하고, 실패 시 이전 컨테이너로 복원',
+            },
+          ],
+        },
+        {
+          content: 'AI 활용',
+          weight: 'MEDIUM',
+          descriptions: [
+            {
+              content:
+                '서비스 경계·보안 정책·배포 승인 기준은 직접 정하고, 구현·테스트·배포 문서화는 AI 에이전트가 맡음 (4개 저장소 커밋 493건 중 369건 AI 공동 작성)',
             },
           ],
         },
@@ -110,7 +161,6 @@ const project: IProject.Payload = {
     {
       title: '서버 표준화와 정보보호 대응',
       startedAt: '2026-08',
-      endedAt: '2026-12',
       category: '업무',
       where: 'TNH',
       descriptions: [
@@ -140,7 +190,7 @@ const project: IProject.Payload = {
           descriptions: [
             {
               content:
-                '보안 로그 수집은 AI가 부하 추정·플레이북 수정·계획서 작성·대수별 적용을 맡고, 적용 시각과 제외 대상은 직접 결정',
+                '보안 로그 수집의 적용 시각과 제외 대상은 직접 정하고, 부하 추정·플레이북 수정·계획서 작성·대수별 적용은 AI 에이전트가 맡음',
             },
           ],
         },
@@ -179,6 +229,10 @@ const project: IProject.Payload = {
               content: '백엔드 깃허브',
               href: 'https://github.com/pangorithm/TSP-backend',
             },
+            {
+              content: '저장소 간 호환성 정책·통합 CI 깃허브',
+              href: 'https://github.com/pangorithm/TSP-platform',
+            },
           ],
         },
         {
@@ -216,7 +270,7 @@ const project: IProject.Payload = {
           descriptions: [
             {
               content:
-                'Go로 개발해 테이블 잠금과 복제 정지를 줄이고 운영 대상 6곳에서 무중단 백업에 성공. 백업·존재 검증·정리를 정기 워크플로로 자동화',
+                'Go 기반 에이전트를 설계해 테이블 잠금과 복제 정지를 줄이고 운영 대상 6곳에서 무중단 백업에 성공. 백업·존재 검증·정리를 정기 워크플로로 자동화',
             },
           ],
         },
@@ -226,7 +280,7 @@ const project: IProject.Payload = {
           descriptions: [
             {
               content:
-                'Go로 개발해 발송 실적을 3.8~10.4% 부풀리던 중복 조인을 수정하고, 노드별 미접수 여부를 확인할 수 있게 개선',
+                'Go 기반 수집기를 설계하고, 발송 실적을 3.8~10.4% 부풀리던 중복 조인을 찾아 고쳐, 노드별 미접수 여부를 확인할 수 있게 개선',
             },
           ],
         },
@@ -236,7 +290,7 @@ const project: IProject.Payload = {
           descriptions: [
             {
               content:
-                '저장 정책·판정 기준 같은 스펙은 직접 정하고 구현은 AI가 맡음(커밋 117건 중 110건). 실제 DB 시험 실행과 원본 대조로 스냅샷 오선택·집계 중복 같은 AI 코드의 결함을 찾아 고침',
+                '저장 정책·판정 기준 같은 스펙은 직접 정하고, 구현은 AI 에이전트가 맡음 (커밋 117건 중 110건 AI 공동 작성). 실제 DB 시험 실행과 원본 대조로 스냅샷 오선택·집계 중복 같은 AI 코드의 결함을 찾아 고침',
             },
           ],
         },
@@ -245,7 +299,6 @@ const project: IProject.Payload = {
     {
       title: '통합 모니터링과 AI 조회 봇',
       startedAt: '2026-06',
-      endedAt: '2026-12',
       category: '업무',
       where: 'TNH',
       descriptions: [
@@ -275,7 +328,7 @@ const project: IProject.Payload = {
           descriptions: [
             {
               content:
-                '에이전트 작업 지침으로 AI가 라벨 체계와 등록 규칙을 따르게 하고, 알림 규칙·대시보드 작성은 AI에게 맡김. 임계값은 실측으로 검증해 상시 오탐과 고장 난 멈춤 알림을 찾아냄',
+                '라벨 체계와 등록 규칙은 에이전트 작업 지침으로 직접 정하고, 알림 규칙·대시보드 작성은 AI 에이전트가 맡음. 임계값을 실측으로 검증해 상시 오탐과 고장 난 멈춤 알림을 찾아냄',
             },
           ],
         },
@@ -344,7 +397,7 @@ const project: IProject.Payload = {
         },
         {
           content:
-            'AI 활용: 서비스 컨셉·저장소 구조·라이선스 전략을 개발 지침 문서로 정하고, 구현은 AI 에이전트에게 맡김',
+            'AI 활용: 서비스 컨셉·저장소 구조·라이선스 전략은 개발 지침 문서로 직접 정하고, 구현은 AI 에이전트가 맡음',
         },
       ],
     },
@@ -356,7 +409,7 @@ const project: IProject.Payload = {
       descriptions: [
         {
           content:
-            'Rootless Podman과 systemd로 Gitea·HAProxy·nginx·PostgreSQL·Grafana·Immich·Open WebUI 등 자체 호스팅 서비스를 5개 묶음으로 나눠 운영 (커밋 123건)',
+            'Rootless Podman과 systemd로 Gitea·HAProxy·nginx·PostgreSQL·Grafana·Immich·Open WebUI 등 자체 호스팅 서비스를 5개 묶음으로 나눠 운영 (비공개, 커밋 123건)',
         },
         {
           content:
@@ -379,6 +432,14 @@ const project: IProject.Payload = {
           content:
             'JavaScript로 전용 서버에 명령을 보내고 Rust와 gRPC로 게임 이벤트를 처리. 현재 운영 중단',
         },
+        {
+          content: '프록시 깃허브',
+          href: 'https://github.com/pangorithm/BDS-proxy',
+        },
+        {
+          content: 'gRPC 서버 깃허브',
+          href: 'https://github.com/pangorithm/BDS-gRPC',
+        },
       ],
     },
     {
@@ -388,52 +449,26 @@ const project: IProject.Payload = {
       where: 'pangorithm',
       descriptions: [
         {
-          content: '소비자 GPU 2장으로 로컬 LLM 추론 서버 구축·운영',
+          content: '로컬 LLM 추론 서버',
           weight: 'MEDIUM',
           descriptions: [
             {
               content:
-                'RTX 4070 Ti SUPER 16GB와 RTX 5060 Ti 16GB를 단 소비자 PC(Ryzen 5 7600, RAM 64GB)에서 Windows 네이티브 Strata로 Qwen3.8-Flash-Next(IQ3_XXS)를 서빙. 기본 모델은 응답 거부 완화(abliterated) 체크포인트',
+                '16GB GPU 2장을 단 소비자 PC에서 Windows 네이티브 Strata로 Qwen3.8-Flash-Next를 서빙하고, llama.cpp는 대체 런타임으로 유지',
             },
             {
               content:
-                '두 GPU 레이어 분할, 슬롯 2개 × 65,536토큰, 전문가 가중치 RAM 예산 32GiB로 구성하고, 런타임과 모델 파일을 PCIe 5.0 NVMe에 두어 자동 시작과 시작·종료 제어를 검증',
-            },
-            {
-              content:
-                '초기에는 Ollama, WSL systemd 서비스와 llama.cpp로 Qwen3.8-27B GGUF를 구축·비교했고, llama.cpp는 로컬 대체 런타임으로 유지. Open WebUI로 대화 환경 제공',
+                'OpenAI 호환 API의 엔드포인트와 모델 별칭을 고정해 클라이언트 설정 변경 없이 런타임을 교체. 코딩 도구는 클라우드 GPT 장애·사용량 한도 시 로컬 모델로 전환하되, 컨텍스트 한도를 넘는 요청은 전환을 차단',
             },
           ],
         },
         {
-          content: '동일 API로 클라우드 → 로컬 전환과 컨텍스트 검증',
+          content: '실측 기반 런타임 비교',
           weight: 'MEDIUM',
           descriptions: [
             {
               content:
-                'OpenAI 호환 API의 엔드포인트와 모델 별칭을 고정해, 클라이언트 설정을 바꾸지 않고 Strata와 llama.cpp를 교체할 수 있게 구성',
-            },
-            {
-              content:
-                'OpenCode·oh-my-opencode는 GPT를 우선 쓰고 장애나 사용량 한도 시 로컬 Qwen으로 전환. 대상 토크나이저로 컨텍스트와 출력 여유를 확인해 한도를 넘는 대화와 검증할 수 없는 이미지는 자동 전환을 차단하고, 실제 API 도구 호출·토큰 한도 검사와 모의 전환 검사를 통과',
-            },
-          ],
-        },
-        {
-          content: '실측 기반 런타임·메모리 최적화',
-          weight: 'MEDIUM',
-          descriptions: [
-            {
-              content:
-                'Qwen4-35B-A3B(Q4_K_M)를 llama.cpp(MTP, 64K·1슬롯)로 설치해 같은 PC에서 비교. 입력 약 4.1K·출력 256토큰 3회 중앙값 기준 첫 토큰 4.36초 → 1.58초, 생성 44.0 → 59.6 tok/s, 시험 후 가용 RAM 7.0 → 24.3GiB (모델·양자화·런타임·슬롯 구성이 모두 다른 시스템 비교)',
-            },
-            {
-              content:
-                '36GB 모델 파일 중 약 14.1GB인 n-gram 테이블은 SSD에서 필요할 때 읽게 해 두 GPU VRAM 합계 약 25.7GiB로 운용',
-            },
-            {
-              content:
-                '코딩 검증과 속도는 Qwen4가 앞섰지만 응답 거부 성향 때문에 자동 시작은 Strata만 두고, Qwen4는 수동 전환 후보로 확정',
+                'Qwen4-35B-A3B(llama.cpp)를 같은 PC에서 비교해 첫 토큰 4.36초 → 1.58초, 생성 44.0 → 59.6 tok/s를 확인 (입력 약 4.1K·출력 256토큰 3회 중앙값, 모델·런타임·구성이 모두 다른 시스템 비교). 업무 적합성을 기준으로 자동 시작 모델은 유지하고 수동 전환 후보로 둠',
             },
           ],
         },
@@ -443,15 +478,11 @@ const project: IProject.Payload = {
           descriptions: [
             {
               content:
-                'NAS의 Obsidian 볼트와 연동해 AI 리서치 결과를 정리·기록하는 개인 지식 보관소로 사용하고, Quartz로 웹 문서로 게시',
+                'OpenClaw를 rootless Podman으로 배포해 Telegram·Slack에서 쓰고, 클라우드 GPT 실패 시 로컬 추론 서버로 넘어가도록 구성. 조사 결과는 Obsidian 볼트에 정리해 Quartz로 게시',
             },
             {
-              content:
-                'OpenClaw를 rootless Podman으로 배포해 Telegram·Slack에서 사용. 메인 모델은 클라우드 GPT이고, 실패 시 LAN의 Windows 추론 서버 Qwen으로 넘어가도록 연동해 격리된 모의 HTTP 429로 로컬 응답을 확인. 메모리 임베딩은 llama.cpp로 로컬 처리',
-            },
-            {
-              content:
-                '조사용 서브에이전트 분리(동시 4개·깊이 2), SearXNG 웹 검색, 사용량 한도에 따른 작업 연기 지침, 30초 주기 건강검사 타이머를 구성',
+              content: '지식 보관소 깃허브',
+              href: 'https://github.com/pangorithm/MyAuxiliaryStorage',
             },
           ],
         },
@@ -461,7 +492,7 @@ const project: IProject.Payload = {
           descriptions: [
             {
               content:
-                '구성 방향과 모델 선택은 직접 정하고, 설정 작성·버전 업그레이드·운영 문서화는 AI 에이전트가 맡음 (AI 스택 커밋 30건 중 15건 AI 공동 작성)',
+                '구성 방향과 모델 선택은 직접 정하고, 설정 작성·버전 업그레이드·운영 문서화는 AI 에이전트가 맡음 (비공개, AI 스택 커밋 30건 중 15건 AI 공동 작성)',
             },
           ],
         },
